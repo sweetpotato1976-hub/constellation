@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星語冥想 — 每日星座運勢與心靈指引</title>
+  <meta name="description" content="獲取專屬於您的每日星座建議、運勢評分與幸運元素，並通過心靈星籤抽取今日的神聖指引。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Dynamic Celestial Canvas Background -->
+  <canvas id="starfield"></canvas>
+  <div class="nebula-glow-1"></div>
+  <div class="nebula-glow-2"></div>
+
+  <div class="app-container">
+    
+    <!-- Main Header -->
+    <header>
+      <h1>COSMIC INSIGHTS</h1>
+      <p>星語冥想 — 每日星座運勢與心靈指引</p>
+      <div class="decor-line"></div>
+    </header>
+
+    <!-- Zodiac Sign Grid Section -->
+    <section class="zodiac-section glass-panel">
+      <h2 class="section-title"><span>✦</span> 選擇您的星座 <span>✦</span></h2>
+      <div class="zodiac-grid" id="zodiacGrid">
+        
+        <!-- Aries -->
+        <div class="zodiac-card" data-sign="aries">
+          <div class="zodiac-icon-wrapper">♈</div>
+          <h3>牡羊座</h3>
+          <span>3.21 - 4.19</span>
+        </div>
+
+        <!-- Taurus -->
+        <div class="zodiac-card" data-sign="taurus">
+          <div class="zodiac-icon-wrapper">♉</div>
+          <h3>金牛座</h3>
+          <span>4.20 - 5.20</span>
+        </div>
+
+        <!-- Gemini -->
+        <div class="zodiac-card" data-sign="gemini">
+          <div class="zodiac-icon-wrapper">♊</div>
+          <h3>雙子座</h3>
+          <span>5.21 - 6.21</span>
+        </div>
+
+        <!-- Cancer -->
+        <div class="zodiac-card" data-sign="cancer">
+          <div class="zodiac-icon-wrapper">♋</div>
+          <h3>巨蟹座</h3>
+          <span>6.22 - 7.22</span>
+        </div>
+
+        <!-- Leo -->
+        <div class="zodiac-card" data-sign="leo">
+          <div class="zodiac-icon-wrapper">♌</div>
+          <h3>獅子座</h3>
+          <span>7.23 - 8.22</span>
+        </div>
+
+        <!-- Virgo -->
+        <div class="zodiac-card" data-sign="virgo">
+          <div class="zodiac-icon-wrapper">♍</div>
+          <h3>處女座</h3>
+          <span>8.23 - 9.22</span>
+        </div>
+
+        <!-- Libra -->
+        <div class="zodiac-card" data-sign="libra">
+          <div class="zodiac-icon-wrapper">♎</div>
+          <h3>天秤座</h3>
+          <span>9.23 - 10.23</span>
+        </div>
+
+        <!-- Scorpio -->
+        <div class="zodiac-card" data-sign="scorpio">
+          <div class="zodiac-icon-wrapper">♏</div>
+          <h3>天蠍座</h3>
+          <span>10.24 - 11.22</span>
+        </div>
+
+        <!-- Sagittarius -->
+        <div class="zodiac-card" data-sign="sagittarius">
+          <div class="zodiac-icon-wrapper">♐</div>
+          <h3>射手座</h3>
+          <span>11.23 - 12.21</span>
+        </div>
+
+        <!-- Capricorn -->
+        <div class="zodiac-card" data-sign="capricorn">
+          <div class="zodiac-icon-wrapper">♑</div>
+          <h3>摩羯座</h3>
+          <span>12.22 - 1.19</span>
+        </div>
+
+        <!-- Aquarius -->
+        <div class="zodiac-card" data-sign="aquarius">
+          <div class="zodiac-icon-wrapper">♒</div>
+          <h3>水瓶座</h3>
+          <span>1.20 - 2.18</span>
+        </div>
+
+        <!-- Pisces -->
+        <div class="zodiac-card" data-sign="pisces">
+          <div class="zodiac-icon-wrapper">♓</div>
+          <h3>雙魚座</h3>
+          <span>2.19 - 3.20</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Horoscope Dashboard Container -->
+    <div class="dashboard-wrapper">
+      
+      <!-- Welcome/Prompt Banner (visible initially) -->
+      <div id="welcomeBanner" class="glass-panel welcome-banner">
+        <div class="icon">✧</div>
+        <h3>解鎖你的今日星啟示</h3>
+        <p>點擊上方星座卡片，開啟專屬於您的星象羅盤，探索今日的運勢流向、幸運要素及宇宙指引。</p>
+      </div>
+
+      <!-- Main Dashboard (populated and shown dynamically) -->
+      <div id="dashboard" class="dashboard-container">
+        
+        <!-- Left Column: Detailed Report -->
+        <div class="main-report">
+          
+          <div class="glass-panel">
+            
+            <!-- Report Header: Sign Info & Date Switcher -->
+            <div class="report-header">
+              <div class="selected-info">
+                <div class="selected-icon" id="currentSignIcon">♈</div>
+                <div class="selected-name">
+                  <h2 id="currentSignName">牡羊座</h2>
+                  <span id="currentSignEnglish">Aries • 3.21 - 4.19</span>
+                </div>
+              </div>
+              
+              <!-- Date Selector Controls -->
+              <div class="date-selector" id="dateSelector">
+                <button class="date-btn" data-day="yesterday">昨天</button>
+                <button class="date-btn active" data-day="today">今天</button>
+                <button class="date-btn" data-day="tomorrow">明天</button>
+                <div class="custom-date-container">
+                  <input type="date" id="customDateInput" class="custom-date-input" title="選擇自訂日期">
+                </div>
+              </div>
+            </div>
+
+            <!-- Scores Breakdown Grid -->
+            <div class="scores-grid" style="margin-top: 1.5rem;">
+              
+              <!-- Overall Fortune -->
+              <div class="score-card overall">
+                <div class="score-icon">✦</div>
+                <div class="score-details">
+                  <h4>
+                    <span>整體運勢</span>
+                    <span class="score-value-text" id="scoreOverallText">4.0</span>
+                  </h4>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar" id="scoreOverallBar" style="width: 80%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Love Fortune -->
+              <div class="score-card love">
+                <div class="score-icon">♥</div>
+                <div class="score-details">
+                  <h4>
+                    <span>愛情運勢</span>
+                    <span class="score-value-text" id="scoreLoveText">4.0</span>
+                  </h4>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar" id="scoreLoveBar" style="width: 80%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Career / Work Fortune -->
+              <div class="score-card work">
+                <div class="score-icon">♦</div>
+                <div class="score-details">
+                  <h4>
+                    <span>工作學業</span>
+                    <span class="score-value-text" id="scoreWorkText">4.0</span>
+                  </h4>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar" id="scoreWorkBar" style="width: 80%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Money / Wealth Fortune -->
+              <div class="score-card money">
+                <div class="score-icon">★</div>
+                <div class="score-details">
+                  <h4>
+                    <span>金錢財運</span>
+                    <span class="score-value-text" id="scoreMoneyText">4.0</span>
+                  </h4>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar" id="scoreMoneyBar" style="width: 80%;"></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Horoscope Advice text -->
+          <div class="glass-panel advice-section">
+            <div class="advice-card">
+              <h4><span>✦</span> 每日星靈啟示 <span>✦</span></h4>
+              <p class="advice-text" id="horoscopeAdviceText">
+                加載運勢中...
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Sidebar (Lucky Things & Tarot) -->
+        <div class="sidebar-panel">
+          
+          <!-- Lucky Elements Card -->
+          <div class="glass-panel sidebar-card">
+            <h3><span>✦</span> 幸運星元素 <span>✦</span></h3>
+            <div class="lucky-list">
+              
+              <!-- Lucky Number -->
+              <div class="lucky-item">
+                <span class="lucky-label">🔢 幸運數字</span>
+                <span class="lucky-value" id="luckyNumberText">--</span>
+              </div>
+
+              <!-- Lucky Color -->
+              <div class="lucky-item">
+                <span class="lucky-label">🎨 幸運顏色</span>
+                <span class="lucky-value">
+                  <span class="lucky-color-dot" id="luckyColorDot"></span>
+                  <span id="luckyColorText">--</span>
+                </span>
+              </div>
+
+              <!-- Compatible Sign -->
+              <div class="lucky-item">
+                <span class="lucky-label">✨ 今日契合</span>
+                <span class="lucky-value" id="compatibleSignText">--</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Interactive Daily Card Draw -->
+          <div class="glass-panel sidebar-card tarot-section">
+            <h3><span>✦</span> 每日心靈星籤 <span>✦</span></h3>
+            <p class="tarot-instruction" id="tarotPromptText">點擊下方卡片，抽取您的今日心靈指引</p>
+            
+            <div class="card-container" id="tarotCardContainer">
+              <div class="tarot-card" id="tarotCard">
+                <!-- Card Back -->
+                <div class="tarot-card-face tarot-card-back">
+                  <div class="card-back-pattern"></div>
+                </div>
+                <!-- Card Front -->
+                <div class="tarot-card-face tarot-card-front">
+                  <div class="tarot-card-symbol" id="tarotSymbol">🔮</div>
+                  <div class="tarot-card-title" id="tarotCardName">愚者</div>
+                  <p class="tarot-card-advice" id="tarotCardAdvice">保持開放與好奇心，踏上新的旅程。</p>
+                </div>
+              </div>
+            </div>
+
+            <button id="resetTarotBtn" class="tarot-btn-reset">重新抽籤</button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 星語冥想. 本程式使用確定性算法提供每日心靈指引。</p>
+      <p>願星空照亮您的前行之路 ✦</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
